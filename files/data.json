@@ -5,8 +5,39 @@
       "s": "Pão de Açúcar e praias",
       "items": [
         {
-          "id": "a1",
-          "icon": "🚡",
+          "id": "a6",
+          "icon": "🏄",
+          "name": "Praia de Copacabana, Posto 5",
+          "cat": "turistico",
+          "nomap": false,
+          "done": false
+        },
+        {
+          "id": "1795560509485kxlh",
+          "icon": "☕",
+          "name": "Jantar",
+          "cat": "cafe",
+          "nomap": false,
+          "done": false
+        },
+        {
+          "id": "a8",
+          "icon": "🎶",
+          "name": "Bip Bip",
+          "cat": "samba",
+          "nomap": false,
+          "done": false,
+          "note": "Música ao vivo: quinta e domingo"
+        }
+      ]
+    },
+    {
+      "t": "Dia 2",
+      "s": "Centro histórico",
+      "items": [
+        {
+          "id": "17955460338758om5",
+          "icon": "📍",
           "name": "Bondinho Pão de Açúcar",
           "cat": "turistico",
           "nomap": false,
@@ -29,66 +60,10 @@
           "done": false
         },
         {
-          "id": "a4",
+          "id": "1795547856541ic07",
           "icon": "🍴",
           "name": "Almoço",
           "cat": "almoco",
-          "nomap": true,
-          "done": false
-        },
-        {
-          "id": "a5",
-          "icon": "🌴",
-          "name": "Jardim Botânico",
-          "cat": "turistico",
-          "nomap": false,
-          "done": false
-        },
-        {
-          "id": "a6",
-          "icon": "🏄",
-          "name": "Praia de Copacabana, Posto 5",
-          "cat": "turistico",
-          "nomap": false,
-          "done": false
-        },
-        {
-          "id": "a7",
-          "icon": "🍽️",
-          "name": "Casa de Bamba, Posto 4",
-          "cat": "janta",
-          "nomap": false,
-          "done": false,
-          "note": "Restaurante"
-        },
-        {
-          "id": "a8",
-          "icon": "🎶",
-          "name": "Bip Bip",
-          "cat": "samba",
-          "nomap": false,
-          "done": false,
-          "note": "Música ao vivo: quinta e domingo"
-        }
-      ]
-    },
-    {
-      "t": "Dia 2",
-      "s": "Centro histórico",
-      "items": [
-        {
-          "id": "b1",
-          "icon": "🎨",
-          "name": "Escadaria Selarón",
-          "cat": "turistico",
-          "nomap": false,
-          "done": false
-        },
-        {
-          "id": "b2",
-          "icon": "📖",
-          "name": "Real Gabinete Português de Leitura",
-          "cat": "turistico",
           "nomap": false,
           "done": false
         },
@@ -101,26 +76,34 @@
           "done": false
         },
         {
-          "id": "b4",
-          "icon": "🎭",
-          "name": "Teatro Municipal",
+          "id": "b2",
+          "icon": "📖",
+          "name": "Real Gabinete Português de Leitura",
           "cat": "turistico",
           "nomap": false,
           "done": false
         },
         {
-          "id": "b5",
-          "icon": "🏛️",
-          "name": "Museu da República",
+          "id": "1795559551400jip0",
+          "icon": "📍",
+          "name": "Biblioteca Nacional",
           "cat": "turistico",
           "nomap": false,
           "done": false
         },
         {
-          "id": "b6",
-          "icon": "🏰",
-          "name": "Forte de Copacabana",
+          "id": "1795571078180aa0n",
+          "icon": "📍",
+          "name": "Museu da República (Palácio do Catete)",
           "cat": "turistico",
+          "nomap": false,
+          "done": false
+        },
+        {
+          "id": "1795547161183w19s",
+          "icon": "🎶",
+          "name": "Beco do Rato | Samba que elas querem",
+          "cat": "samba",
           "nomap": false,
           "done": false
         }
@@ -131,27 +114,89 @@
       "s": "Feira, mar e pôr do sol",
       "items": [
         {
-          "id": "c1",
-          "icon": "🍓",
-          "name": "Feira da Glória",
+          "id": "1795561519105fpcd",
+          "icon": "📍",
+          "name": "Mosteiro de São Bento",
           "cat": "turistico",
           "nomap": false,
           "done": false
         },
         {
-          "id": "c2",
-          "icon": "🌊",
-          "name": "Dia de praia",
+          "id": "1795561557142l9dc",
+          "icon": "📍",
+          "name": "Museu do Amanhã",
           "cat": "turistico",
-          "nomap": true,
+          "nomap": false,
           "done": false
         },
         {
-          "id": "c3",
-          "icon": "🌅",
-          "name": "Pôr do sol ao entardecer",
+          "id": "1795571106020j875",
+          "icon": "📍",
+          "name": "Escadaria Selarón",
           "cat": "turistico",
-          "nomap": true,
+          "nomap": false,
+          "done": false
+        },
+        {
+          "id": "1795562596076fmgt",
+          "icon": "🍴",
+          "name": "Almoçar na Rua do Senado, 14h tem samba",
+          "cat": "almoco",
+          "nomap": false,
+          "done": false
+        },
+        {
+          "id": "1795561751205ouoq",
+          "icon": "📍",
+          "name": "Museu de Arte do Rio",
+          "cat": "turistico",
+          "nomap": false,
+          "done": false
+        },
+        {
+          "id": "1795561131659bj4j",
+          "icon": "📍",
+          "name": "Museu da República (Palácio do Catete)",
+          "cat": "turistico",
+          "nomap": false,
+          "done": false
+        },
+        {
+          "id": "17955611532924uzj",
+          "icon": "🍽️",
+          "name": "Bar do Zeca Pagodinho - Flamengo",
+          "cat": "janta",
+          "nomap": false,
+          "done": false
+        },
+        {
+          "id": "1795548181701vonu",
+          "icon": "🎶",
+          "name": "Samba a definir",
+          "cat": "samba",
+          "nomap": false,
+          "done": false
+        }
+      ]
+    },
+    {
+      "t": "Dia 4",
+      "s": "",
+      "items": [
+        {
+          "id": "1795546390410m39h",
+          "icon": "🍴",
+          "name": "Almoço",
+          "cat": "almoco",
+          "nomap": false,
+          "done": false
+        },
+        {
+          "id": "179554628886538k2",
+          "icon": "📍",
+          "name": "Cidade do Samba",
+          "cat": "turistico",
+          "nomap": false,
           "done": false
         }
       ]
@@ -162,25 +207,114 @@
       "id": "p1",
       "name": "Casa de Bamba, Posto 4",
       "cat": "janta",
-      "note": "Restaurante em Copacabana"
+      "bairro": "Copacabana",
+      "note": "Restaurante de beira de praia, petiscos"
     },
     {
       "id": "p2",
       "name": "Bip Bip",
       "cat": "samba",
+      "bairro": "Copacabana",
       "note": "Música ao vivo: quinta e domingo"
     },
     {
       "id": "1793664502977f6v4",
       "name": "Galeto Sats",
       "cat": "almoco",
-      "note": "copacabana - bota fogo -"
+      "bairro": "Copacabana",
+      "note": "copacabana - botafogo"
     },
     {
       "id": "1793664557420t298",
       "name": "Terra Brasilis",
       "cat": "almoco",
+      "bairro": "Urca",
       "note": "praia vermelha - urca"
+    },
+    {
+      "id": "1795546433467pfig",
+      "name": "Museu Nise",
+      "cat": "turistico",
+      "bairro": "Engenho de Dentro",
+      "note": "Terça-feira a sábado, das 10h às 16h, entrada franca"
+    },
+    {
+      "id": "1795547007724re1o",
+      "name": "Jurema da Lapa Alimentos e Bebidas LTDA",
+      "cat": "almoco",
+      "bairro": "Lapa",
+      "note": "beco do rato, abre a partir das 12h nos finais de semana"
+    },
+    {
+      "id": "17955470596286l30",
+      "name": "Quiosque Coisas de Bamba Copacabana – Comida e Bebidas Típicas | Gastronomia Car",
+      "cat": "janta",
+      "bairro": "Copacabana",
+      "note": "barzinho beira da praia"
+    },
+    {
+      "id": "17955594151049fpy",
+      "name": "Templo Sagrado do Samba Cacique de Ramos",
+      "cat": "turistico",
+      "bairro": "Olaria",
+      "note": "Tem o centro de memória (parte histórica) e é coberto, tem roda de samba domingo 17h"
+    },
+    {
+      "id": "1795560707721e0o5",
+      "name": "Jardim Botânico do Rio de Janeiro",
+      "cat": "turistico",
+      "bairro": "Jardim Botânico",
+      "note": "Das 8:00 às 17:00, entrada R$ 80 reais, depende fortemente do clima"
+    },
+    {
+      "id": "1795561409424bjjf",
+      "name": "Museu do Amanhã",
+      "cat": "turistico",
+      "bairro": "Centro",
+      "note": "http://museudoamanha.org.br/ - R$ 20 a meia, R$ 40 inteira, iria só em caso de chuva mesmo, 10:00–17:00"
+    },
+    {
+      "id": "1795561708566i58r",
+      "name": "Museu de Arte do Rio",
+      "cat": "turistico",
+      "bairro": "Centro",
+      "note": "R$ 20 reais a entrada, do lado do museu do amanhã, 11:00–18:00"
+    },
+    {
+      "id": "17955597316466axf",
+      "name": "Mosteiro de São Bento",
+      "cat": "turistico",
+      "bairro": "Centro",
+      "note": "Aberto das 6h30 as 18h30, parece bonito por dentro"
+    },
+    {
+      "id": "1795561116973wl6n",
+      "name": "Museu da República (Palácio do Catete)",
+      "cat": "turistico",
+      "bairro": "Catete",
+      "note": "11:00–16:30, entrada Franca, do lado do bar do Zeca"
+    },
+    {
+      "id": "1795560848969ga5u",
+      "name": "Forte de Copacabana (Museu Histórico do Exército e Forte de Copacabana)",
+      "cat": "turistico",
+      "bairro": "Copacabana",
+      "note": "Aberto das 10:00 às 19:00, R$10 a entrada, não tenho muito interesse senão pela vista"
+    },
+    {
+      "id": "1795562300351z45w",
+      "name": "Bondinho Pão de Açúcar",
+      "cat": "turistico",
+      "bairro": "Urca",
+      "note": "8:30 as 21:00 Sex, 7:30 as 21:00 Sab-Dom, R$ 160 comprando no site, pode remarcar ou cancelar pagando $32 por passagem."
+    },
+    {
+      "id": "1795562521148angg",
+      "name": "Labuta Bar",
+      "cat": "almoco",
+      "bairro": "Centro",
+      "note": "Boteco na Rua do Senado com dadinho de tapioca e torresmo, tem samba as vezes"
     }
-  ]
+  ],
+  "startDay": "quinta"
 }

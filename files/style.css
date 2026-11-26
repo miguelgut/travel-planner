@@ -219,7 +219,7 @@ nav a:active,
 }
 
 .wrap {
-  max-width: 1120px;
+  max-width: 1300px;
   margin: 0 auto
 }
 
@@ -255,7 +255,7 @@ nav a:active,
   background: var(--line);
   border: 1.5px solid var(--ink);
   border-radius: 24px;
-  padding: 22px 20px 16px;
+  padding: 22px 10px 16px;
   --day: var(--ink);
   transition: transform .2s ease
 }
@@ -268,14 +268,16 @@ nav a:active,
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 8px
+  gap: 70px;
+  text-wrap: nowrap;
 }
 
 .day h3 small {
   font: 400 .72rem var(--mono);
   letter-spacing: .04em;
   text-transform: uppercase;
-  color: var(--ink)
+  color: var(--ink);
+  text-wrap: wrap;
 }
 
 .route {
@@ -510,7 +512,7 @@ select {
 
 #form {
   display: grid;
-  grid-template-columns: 2fr 1.2fr auto;
+  grid-template-columns: 2fr 1fr 1.2fr auto;
   gap: 10px;
   background: var(--surface);
   border: 1.5px solid var(--ink);
@@ -524,6 +526,10 @@ select {
 
 @media(max-width:640px) {
   #form {
+    grid-template-columns: 1fr
+  }
+
+  .place-filters {
     grid-template-columns: 1fr
   }
 }
@@ -668,9 +674,63 @@ footer {
   border-top: 1.5px solid var(--foot)
 }
 
+.start-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.start-picker label {
+  font: 600 .82rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.start-picker select {
+  width: auto;
+  min-width: 170px;
+}
+
+@media(max-width:640px) {
+  .start-picker {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .start-picker select {
+    width: 100%;
+  }
+}
+
+.place-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  align-items: end;
+  gap: 12px;
+  margin-top: 18px
+}
+
+.place-filters .tabs {
+  margin: 0;
+  padding-bottom: 8px
+}
+
+.place-filters #bairro-filter {
+  margin-bottom: 8px
+}
+
+.bairro-chip {
+  background: var(--aqua)
+}
+
 @media(prefers-reduced-motion:reduce) {
   * {
     transition: none !important;
     scroll-behavior: auto !important
   }
+}
+
+[hidden] {
+  display: none !important
 }

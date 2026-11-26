@@ -26,7 +26,19 @@
   <section id="roteiro" class="band g">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Roteiro de 3 dias</h2><span id="progress"></span>
+        <h2>Roteiro de 4 dias</h2><span id="progress"></span>
+      </div>
+      <div class="start-picker">
+        <label for="start-day">Dia inicial da viagem</label>
+        <select id="start-day" aria-label="Dia da semana inicial">
+          <option value="domingo">Domingo</option>
+          <option value="segunda">Segunda-feira</option>
+          <option value="terca">Terça-feira</option>
+          <option value="quarta">Quarta-feira</option>
+          <option value="quinta">Quinta-feira</option>
+          <option value="sexta">Sexta-feira</option>
+          <option value="sabado">Sábado</option>
+        </select>
       </div>
       <p class="hint">Arraste os cards para reordenar ou mudar de dia. Use as setas se preferir. O último item de cada
         dia adiciona um novo local.</p>
@@ -41,12 +53,17 @@
       </div>
       <form id="form">
         <input type="text" id="name" placeholder="Nome do lugar" aria-label="Nome do lugar" required maxlength="80">
+        <input type="text" id="bairro" placeholder="Bairro" aria-label="Bairro" maxlength="60">
         <select id="cat" aria-label="Categoria"></select>
-        <button class="btn" type="submit">Salvar</button>
-        <input class="full" type="text" id="note" placeholder="Observação (opcional): bairro, horário, quem indicou"
+        <button class="btn" type="submit" id="place-submit">Salvar</button>
+        <button class="btn ghost" type="button" id="place-cancel" hidden>Cancelar</button>
+        <input class="full" type="text" id="note" placeholder="Observação (opcional): horário, quem indicou, detalhes"
           aria-label="Observação" maxlength="120">
       </form>
-      <div class="tabs" id="tabs" role="group" aria-label="Filtrar por categoria"></div>
+      <div class="place-filters">
+        <div class="tabs" id="tabs" role="group" aria-label="Filtrar por categoria"></div>
+        <select id="bairro-filter" aria-label="Filtrar por bairro"></select>
+      </div>
       <p class="hint">Arraste para reordenar ou use as setas. O nº 1 é o seu favorito da categoria.</p>
       <ol class="rank" id="rank"></ol>
       <div class="backup">

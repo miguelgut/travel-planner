@@ -7,7 +7,14 @@ const uid=()=>Date.now()+""+Math.random().toString(36).slice(2,6);
 const mapQ=n=>encodeURIComponent(n+", Rio de Janeiro");
 const mapLink=n=>`https://www.google.com/maps/search/?api=1&query=${mapQ(n)}`;
 
-let days=[], places=[], filter="todos", mode="local", saveTimer=null;
+let days=[], places=[], startDay="segunda", filter="todos", bairroFilter="todos", mode="local", saveTimer=null, editingPlaceId=null;
+
+const WEEKDAYS=["domingo","segunda","terca","quarta","quinta","sexta","sabado"];
+const WEEKDAY_LABELS={domingo:"Domingo",segunda:"Segunda-feira",terca:"Terça-feira",quarta:"Quarta-feira",quinta:"Quinta-feira",sexta:"Sexta-feira",sabado:"Sábado"};
+function weekdayForDay(index){
+  const start=WEEKDAYS.indexOf(startDay);
+  return WEEKDAY_LABELS[WEEKDAYS[(start<0?0:start+index)%7]];
+}
 
 /* ---------- Persistência: data.json ---------- */
 function setStatus(text,cls){const s=$("status");s.textContent=text;s.className="status "+(cls||"")}
@@ -15,19 +22,19 @@ async function loadState(){
   // 1) servidor Node: lê data.json pela API
   try{
     const r=await fetch("/api/data",{cache:"no-store"});
-    if(r.ok){const d=await r.json();if(Array.isArray(d.days)){mode="server";days=d.days;places=d.places||[];setStatus("Salvando em data.json","ok");return}}
+    if(r.ok){const d=await r.json();if(Array.isArray(d.days)){mode="server";days=d.days;places=d.places||[];startDay=d.startDay||"segunda";setStatus("Salvando em data.json","ok");return}}
   }catch(e){}
   // 2) sem servidor: usa o salvamento do navegador, ou o data.json como ponto de partida
   mode="local";
-  try{const t=localStorage.getItem("rio-state");if(t){const d=JSON.parse(t);days=d.days;places=d.places||[];setStatus("Sem servidor: salvo só neste navegador","warn");return}}catch(e){}
-  try{const d=await (await fetch("data.json")).json();days=d.days;places=d.places||[];setStatus("Sem servidor: salvo só neste navegador","warn");return}catch(e){}
-  days=["Dia 1","Dia 2","Dia 3"].map(t=>({t,s:"",items:[]}));
+  try{const t=localStorage.getItem("rio-state");if(t){const d=JSON.parse(t);days=d.days;places=d.places||[];startDay=d.startDay||"segunda";setStatus("Sem servidor: salvo só neste navegador","warn");return}}catch(e){}
+  try{const d=await (await fetch("data.json")).json();days=d.days;places=d.places||[];startDay=d.startDay||"segunda";setStatus("Sem servidor: salvo só neste navegador","warn");return}catch(e){}
+  days=["Dia 1","Dia 2","Dia 3","Dia 4"].map(t=>({t,s:"",items:[]}));
   setStatus("Abra com node server.js para carregar o roteiro","warn");
 }
 function persist(){
   clearTimeout(saveTimer);
   saveTimer=setTimeout(async()=>{
-    const state={days,places};
+    const state={days,places,startDay};
     if(mode==="server"){
       try{const r=await fetch("/api/data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(state)});
         setStatus(r.ok?"Salvo em data.json":"Erro ao salvar em data.json",r.ok?"ok":"warn")}
@@ -37,12 +44,12 @@ function persist(){
 }
 $("export").addEventListener("click",()=>{
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({days,places},null,2)],{type:"application/json"}));
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({days,places,startDay},null,2)],{type:"application/json"}));
   a.download="data.json";a.click();URL.revokeObjectURL(a.href);
 });
 $("import").addEventListener("change",async e=>{
   const f=e.target.files[0];if(!f)return;
-  try{const d=JSON.parse(await f.text());if(!Array.isArray(d.days))throw 0;days=d.days;places=d.places||[];renderAll();persist()}
+  try{const d=JSON.parse(await f.text());if(!Array.isArray(d.days))throw 0;days=d.days;places=d.places||[];startDay=d.startDay||"segunda";renderAll();persist()}
   catch(err){setStatus("Arquivo JSON inválido","warn")}
   e.target.value="";
 });
@@ -57,12 +64,12 @@ function renderDays(){
   $("days").innerHTML=days.map((d,di)=>{
     const r=routeLink(d);
     return `<article class="day">
-     <h3>${esc(d.t)}<small>${esc(d.s||"")}</small></h3>
+     <h3>${esc(d.t)}<small>${weekdayForDay(di)}${d.s?` · ${esc(d.s)}`:""}</small></h3>
      ${r?`<a class="route" href="${r}" target="_blank" rel="noopener">🗺️ Ver rota no Google Maps</a>`:""}
      <ul class="stops" data-day="${di}">
      ${d.items.map(it=>`
        <li class="${it.done?"done":""}" draggable="true" data-id="${it.id}"><div class="card">
-         <span class="grip" aria-hidden="true">⋮⋮</span>
+         <span class="grip" aria-hidden="true">⋮</span>
          <span class="ico" aria-hidden="true">${it.icon}</span>
          <div class="info"><label><input type="checkbox" data-done="${it.id}" ${it.done?"checked":""}><b>${esc(it.name)}</b></label>
            ${it.note?`<small class="note">${esc(it.note)}</small>`:""}
@@ -118,29 +125,62 @@ dz.addEventListener("drop",e=>{
 /* ---------- Meus lugares ---------- */
 $("cat").innerHTML=CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
 function renderTabs(){
-  const count=k=>k==="todos"?places.length:places.filter(p=>p.cat===k).length;
-  $("tabs").innerHTML=[["todos","Todos"],...CATS].map(c=>`<button type="button" data-k="${c[0]}" aria-pressed="${filter===c[0]}">${c[1]}<i>${count(c[0])}</i></button>`).join("");
+  const count=k=>k=== "todos"?places.length:places.filter(p=>p.cat===k).length;
+  $("tabs").innerHTML=[["todos","Todos"],...CATS].map(c=>`<button type="button" data-k="${c[0]}" aria-pressed="${filter===c[0]}" aria-label="Filtrar por ${c[1]}">${c[1]}<i>${count(c[0])}</i></button>`).join("");
+}
+function renderBairroFilter(){
+  const bairros=[...new Set(places.map(p=>p.bairro?.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  if(bairroFilter!=="todos"&&!bairros.includes(bairroFilter))bairroFilter="todos";
+  $("bairro-filter").innerHTML=`<option value="todos">Todos os bairros</option>${bairros.map(b=>`<option value="${esc(b)}" ${bairroFilter===b?"selected":""}>${esc(b)}</option>`).join("")}`;
 }
 function renderList(){
-  const list=places.filter(p=>filter==="todos"||p.cat===filter);
-  if(!list.length){$("rank").innerHTML=`<div class="empty">${filter==="todos"?"Nenhum lugar salvo ainda. Digite um nome acima e escolha a categoria.":`Nada em ${catName(filter)} ainda. Salve um lugar nessa categoria para começar o ranking.`}</div>`;return}
+  const list=places.filter(p=>(filter=== "todos"||p.cat===filter)&&(bairroFilter=== "todos"||p.bairro===bairroFilter));
+  if(!list.length){$("rank").innerHTML=`<div class="empty">Nenhum lugar encontrado com esses filtros.</div>`;return}
   $("rank").innerHTML=list.map(p=>`
     <li draggable="true" data-id="${p.id}">
-      <div class="txt"><b>${esc(p.name)}<span class="chip">${catName(p.cat)}</span></b>${p.note?`<small>${esc(p.note)}</small>`:""}</div>
+      <div class="txt"><b>${esc(p.name)}<span class="chip">${catName(p.cat)}</span>${p.bairro?`<span class="chip bairro-chip">📍 ${esc(p.bairro)}</span>`:""}</b>${p.note?`<small>${esc(p.note)}</small>`:""}
+        <div class="row"><a href="${mapLink(p.name)}" target="_blank" rel="noopener">Abrir no Maps</a></div></div>
       <div class="ctl">
+        <button type="button" data-a="edit" aria-label="Editar ${esc(p.name)}">✎</button>
         <button type="button" data-a="up" aria-label="Subir ${esc(p.name)}">↑</button>
         <button type="button" data-a="down" aria-label="Descer ${esc(p.name)}">↓</button>
         <button type="button" class="del" data-a="del" aria-label="Remover ${esc(p.name)}">✕</button>
       </div></li>`).join("");
 }
-function renderPlaces(){renderTabs();renderList()}
+function renderPlaces(){renderTabs();renderBairroFilter();renderList()}
+function resetPlaceForm(){
+  editingPlaceId=null;
+  $("form").reset();
+  $("place-submit").textContent="Salvar";
+  $("place-cancel").hidden=true;
+}
+function startPlaceEdit(id){
+  const place=places.find(p=>p.id===id);if(!place)return;
+  editingPlaceId=id;
+  $("name").value=place.name||"";
+  $("bairro").value=place.bairro||"";
+  $("cat").value=place.cat||CATS[0][0];
+  $("note").value=place.note||"";
+  $("place-submit").textContent="Atualizar";
+  $("place-cancel").hidden=false;
+  $("form").scrollIntoView({behavior:"smooth",block:"center"});
+  $("name").focus();
+}
 $("form").addEventListener("submit",e=>{
   e.preventDefault();const name=$("name").value.trim();if(!name)return;
-  places.push({id:uid(),name,cat:$("cat").value,note:$("note").value.trim()});
-  $("name").value="";$("note").value="";$("name").focus();renderPlaces();persist();
+  const data={name,cat:$("cat").value,bairro:$("bairro").value.trim(),note:$("note").value.trim()};
+  if(editingPlaceId){
+    const place=places.find(p=>p.id===editingPlaceId);if(place)Object.assign(place,data);
+  }else{
+    places.push({id:uid(),...data});
+  }
+  resetPlaceForm();renderPlaces();persist();
 });
+$("place-cancel").addEventListener("click",resetPlaceForm);
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.k;renderPlaces()});
-const visibleIds=()=>places.filter(p=>filter==="todos"||p.cat===filter).map(p=>p.id);
+$("bairro-filter").addEventListener("change",e=>{bairroFilter=e.target.value;renderList()});
+
+const visibleIds=()=>places.filter(p=>(filter==="todos"||p.cat===filter)&&(bairroFilter==="todos"||p.bairro===bairroFilter)).map(p=>p.id);
 function moveBefore(id,targetId){
   const item=places.find(p=>p.id===id);places=places.filter(p=>p.id!==id);
   targetId===null?places.push(item):places.splice(places.findIndex(p=>p.id===targetId),0,item);
@@ -148,7 +188,8 @@ function moveBefore(id,targetId){
 $("rank").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   const id=b.closest("li").dataset.id,v=visibleIds(),i=v.indexOf(id);
-  if(b.dataset.a==="del")places=places.filter(p=>p.id!==id);
+  if(b.dataset.a==="edit")startPlaceEdit(id);
+  else if(b.dataset.a==="del")places=places.filter(p=>p.id!==id);
   else if(b.dataset.a==="up"&&i>0)moveBefore(id,v[i-1]);
   else if(b.dataset.a==="down"&&i<v.length-1)moveBefore(id,v[i+2]??null);
   renderPlaces();persist();
@@ -159,5 +200,14 @@ $("rank").addEventListener("dragend",()=>{pDrag=null;renderList()});
 $("rank").addEventListener("dragover",e=>{const li=e.target.closest("li");if(!li||!pDrag)return;e.preventDefault();document.querySelectorAll("#rank .over").forEach(x=>x.classList.remove("over"));li.classList.add("over")});
 $("rank").addEventListener("drop",e=>{const li=e.target.closest("li");if(!li||!pDrag)return;e.preventDefault();if(li.dataset.id!==pDrag)moveBefore(pDrag,li.dataset.id);pDrag=null;renderPlaces();persist()});
 
-function renderAll(){renderDays();renderPlaces()}
+/* ---------- Inicialização ---------- */
+function renderAll(){
+  const picker=$("start-day");
+  if(picker)picker.value=startDay;
+  renderDays();renderPlaces();
+}
+$("start-day")?.addEventListener("change",e=>{
+  startDay=e.target.value;
+  renderDays();persist();
+});
 loadState().then(renderAll);
